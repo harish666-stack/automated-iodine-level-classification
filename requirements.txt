@@ -1,0 +1,10 @@
+streamlit
+opencv-python
+numpy
+pandas
+scikit-learn
+xgboost
+matplotlib
+scikit-image
+Pillow
+
