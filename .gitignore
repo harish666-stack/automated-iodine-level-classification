@@ -1,0 +1,8 @@
+Dataset/
+Test Images/
+output/
+*.docx
+__pycache__/
+*.pyc
+~
+*.tmp
