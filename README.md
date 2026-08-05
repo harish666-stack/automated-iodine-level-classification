@@ -1,400 +1,231 @@
-\# 🧂 Automated Iodine Level Classification using Machine Learning
+# 🧂 IodineAI: Automated Salt Iodine Level Classification System
 
+[![React](https://img.shields.io/badge/Frontend-React_19-61DAFB?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6?logo=typescript)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Build-Vite_5-646CFF?logo=vite)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Styling-Tailwind_CSS-06B6D4?logo=tailwindcss)](https://tailwindcss.com/)
+[![Django REST](https://img.shields.io/badge/Backend-Django_REST_Framework-092E20?logo=django)](https://www.django-rest-framework.org/)
+[![XGBoost](https://img.shields.io/badge/ML Engine-XGBoost-111111)](https://xgboost.readthedocs.io/)
+[![OpenCV](https://img.shields.io/badge/Vision-OpenCV_CLAHE-5C3EE8?logo=opencv)](https://opencv.org/)
 
+---
 
-An intelligent image-based iodine level classification system developed using \*\*Image Processing\*\*, \*\*Machine Learning\*\*, and \*\*Streamlit\*\*. The application analyzes images of salt samples and predicts iodine concentration as \*\*Low\*\*, \*\*Adequate\*\*, or \*\*Excess\*\*.
+## 📌 Project Overview
 
+**IodineAI** is an intelligent, full-stack medical computer vision platform that automates the classification of salt iodine concentration from colourimetric spot-test sample images. 
 
+Traditional rapid iodine testing relies on chemical reagents (potassium iodide & starch) producing a purple inclusion complex. Manual visual assessment of purple intensity is subject to observer bias and variable ambient lighting. **IodineAI** standardizes and digitizes this diagnostic workflow by combining:
+1. **CLAHE Illumination Correction** in LAB color space.
+2. **16-Dimensional Feature Extraction** (RGB, HSV, 32-bin Color Histograms, and GLCM Texture properties).
+3. **XGBoost Classifier Inference** achieving **94.67% accuracy** across three diagnostic categories:
+   - **Low Iodine** (`< 15 PPM`)
+   - **Adequate Iodine** (`15 – 30 PPM` - WHO Compliant)
+   - **Excess Iodine** (`> 30 PPM`)
 
-\---
+---
 
-
-
-\## 📌 Overview
-
-
-
-Iodine deficiency is a major public health concern and can lead to disorders such as goiter and developmental delays. Traditional iodine testing methods rely on manual interpretation or laboratory chemical analysis, which are time-consuming and prone to human error.
-
-
-
-This project automates iodine level detection using colorimetric image analysis and an \*\*XGBoost classifier\*\*, providing fast, consistent, and reliable predictions.
-
-
-
-\---
-
-
-
-\## ✨ Features
-
-
-
-\- Upload salt sample images
-
-\- Automatic image preprocessing
-
-\- Color and texture feature extraction
-
-\- XGBoost-based classification
-
-\- Predicts:
-
-&#x20; - Low
-
-&#x20; - Adequate
-
-&#x20; - Excess
-
-\- Streamlit web interface
-
-\- Real-time prediction
-
-
-
-\---
-
-
-
-\## 🛠️ Technologies Used
-
-
-
-\- Python
-
-\- Streamlit
-
-\- OpenCV
-
-\- NumPy
-
-\- Pandas
-
-\- Scikit-learn
-
-\- XGBoost
-
-\- Scikit-image
-
-\- Pillow
-
-\- Matplotlib
-
-
-
-\---
-
-
-
-\## ⚙️ Image Processing Pipeline
-
-
-
-1\. Image Upload
-
-2\. Image Resizing
-
-3\. Median Filtering
-
-4\. CLAHE Contrast Enhancement
-
-5\. Feature Extraction
-
-6\. XGBoost Prediction
-
-7\. Display Result
-
-
-
-\---
-
-
-
-\## 📊 Feature Extraction
-
-
-
-The model extracts several image features including:
-
-
-
-\- RGB Mean
-
-\- RGB Standard Deviation
-
-\- HSV Components
-
-\- Color Histogram Features
-
-\- GLCM Texture Features
-
-
-
-These features are used to train the XGBoost classifier.
-
-
-
-\---
-
-
-
-\## 🤖 Machine Learning Model
-
-
-
-\*\*Algorithm:\*\* XGBoost Classifier
-
-
-
-Classification Classes:
-
-
-
-\- Low
-
-\- Adequate
-
-\- Excess
-
-
-
-The trained model is stored as:
-
-
+## 🏗️ System Architecture
 
 ```
-
-model.pkl
-
+                                  +-------------------------------------------------------+
+                                  |                     REACT 19 FRONTEND                 |
+                                  |  Vite + TypeScript + Tailwind CSS + Recharts + Query  |
+                                  +---------------------------+---------------------------+
+                                                              |
+                                                    REST APIs (Axios + JWT)
+                                                              |
+                                  +---------------------------v---------------------------+
+                                  |            DJANGO REST FRAMEWORK BACKEND              |
+                                  |   (Auth / Serializers / Views / PDF Report Generator) |
+                                  +---------------------------+---------------------------+
+                                                              |
+                                                              v
+                                  +-------------------------------------------------------+
+                                  |                  ML SERVICE PIPELINE                  |
+                                  |                                                       |
+                                  |  [Raw Image Upload]                                   |
+                                  |           │                                           |
+                                  |           ▼                                           |
+                                  |  [Resize to 224x224 & 3x3 Median Blur]                |
+                                  |           │                                           |
+                                  |           ▼                                           |
+                                  |  [LAB Color Conversion & CLAHE (clipLimit=1, 8x8)]   |
+                                  |           │                                           |
+                                  |           ▼                                           |
+                                  |  [16-Feature Extract: RGB/HSV/Histograms/GLCM]        |
+                                  |           │                                           |
+                                  |           ▼                                           |
+                                  |  [XGBoost Classifier Inference (model.pkl)]           |
+                                  |           │                                           |
+                                  |           ▼                                           |
+                                  |  [Prediction: Class, Confidence & Probabilities]      |
+                                  +-------------------------------------------------------+
 ```
 
+---
 
-
-\---
-
-
-
-\## 📈 Model Performance
-
-
-
-The proposed system achieved:
-
-
-
-| Metric | Value |
-
-|---------|-------|
-
-| Accuracy | \*\*94.67%\*\* |
-
-
-
-The model was evaluated using:
-
-
-
-\- Accuracy
-
-\- Precision
-
-\- Recall
-
-\- F1-Score
-
-\- Confusion Matrix
-
-
-
-\---
-
-
-
-\## 📂 Project Structure
-
-
+## 📂 Project Structure
 
 ```
-
-Automated-Iodine-Level-Classification/
-
-│
-
-├── app.py
-
-├── Dataset.py
-
-├── model.pkl
-
-├── README.md
-
-├── requirements.txt
-
-├── .gitignore
-
-│
-
-├── Dataset/            (Not included)
-
-├── Test Images/        (Not included)
-
-└── output/             (Ignored)
-
+Iodine Level Classification App/
+├── backend/                             # Django REST Framework Service
+│   ├── api/
+│   │   ├── ml_service.py                # Preserved OpenCV + CLAHE + XGBoost pipeline
+│   │   ├── report_service.py            # ReportLab PDF generator
+│   │   ├── models.py                    # PredictionRecord & UserProfile DB schema
+│   │   ├── views.py                     # DRF Endpoint handlers
+│   │   ├── serializers.py               # Serializer validation
+│   │   ├── permissions.py               # Role-based access control (User/Researcher/Admin)
+│   │   └── urls.py                      # API Routing
+│   ├── core/                            # Django project settings & WSGI configuration
+│   ├── media/                           # Persistent image storage
+│   │   ├── uploads/                     # Raw sample images
+│   │   └── processed/                   # CLAHE preprocessed visual outputs
+│   ├── seed_data.py                     # Initial seed script for demo accounts
+│   ├── model.pkl                        # Trained XGBoost classification model
+│   └── manage.py
+├── frontend/                            # Modern React 19 SPA
+│   ├── src/
+│   │   ├── components/                  # Navbar, Footer, GlassCard, FileUpload, Charts
+│   │   ├── pages/                       # Landing, About, Predict, Results, Dashboard, ModelInfo, Contact, Admin
+│   │   ├── services/                    # Axios API client & endpoints
+│   │   ├── context/                     # ThemeContext (Dark/Light) & AuthContext (JWT)
+│   │   ├── types/                       # TypeScript interfaces
+│   │   ├── App.tsx                      # React Router with Lazy Loading
+│   │   └── index.css                    # Tailwind & Glassmorphism styles
+│   ├── package.json
+│   ├── vite.config.ts
+│   └── tailwind.config.js
+├── streamlit_legacy/                    # Legacy Streamlit UI backup
+│   └── app.py
+├── docker-compose.yml                   # Production container orchestration
+├── .env.example                         # Environment configuration template
+└── README.md
 ```
 
+---
 
+## 🛠️ Technology Stack
 
-\---
+### Frontend
+- **Framework**: React 19 + TypeScript
+- **Build Tool**: Vite 5
+- **Styling**: Tailwind CSS + Vanilla Glassmorphic CSS
+- **Routing**: React Router v6
+- **State & Data Fetching**: TanStack Query (React Query) + Axios
+- **Form Handling & Validation**: React Hook Form + Zod
+- **Visual Charts**: Recharts (Pie, Bar, Radar charts)
+- **Icons**: Lucide React
 
+### Backend
+- **Framework**: Django REST Framework (DRF)
+- **Authentication**: SimpleJWT (Access & Refresh tokens)
+- **Report Generator**: ReportLab PDF Engine
+- **Database**: SQLite3 (Production ready for PostgreSQL)
+- **Image Storage**: Disk Storage (`media/uploads/` & `media/processed/`)
 
+### ML & Computer Vision
+- **Model**: XGBoost Classifier (`n_estimators=100`, `max_depth=5`)
+- **Image Processing**: OpenCV (`cv2`) + Scikit-image (`skimage.feature.graycomatrix`)
+- **Preprocessing Filters**: Median Blur (3x3), LAB CLAHE (clipLimit=1, grid=8x8)
+- **Features (16)**: RGB Means & Stds, HSV Means, 32-Bin Color Histograms, GLCM Texture (Contrast, Correlation, Energy, Homogeneity)
 
-\## 🚀 Installation
+---
 
+## 🚀 Quick Start & Installation
 
+### Prerequisites
+- Python 3.10+
+- Node.js 18+ & npm
+- Docker & Docker Compose (Optional for containerized deployment)
 
-Clone the repository
+---
 
+### Method 1: Local Development Setup
 
+#### 1. Backend Setup
+```bash
+# Navigate to backend directory
+cd backend
+
+# Install Python dependencies
+pip install -r ../requirements.txt
+pip install djangorestframework-simplejwt django-cors-headers reportlab gunicorn
+
+# Run Database Migrations
+python manage.py makemigrations api
+python manage.py migrate
+
+# Seed Demo Users (admin/admin123, researcher/research123, user1/user123)
+python seed_data.py
+
+# Start Django REST API Server
+python manage.py runserver 0.0.0.0:8000
+```
+*Backend API available at:* `http://127.0.0.1:8000/api/`
+
+#### 2. Frontend Setup
+```bash
+# Navigate to frontend directory
+cd frontend
+
+# Install Node dependencies
+npm install
+
+# Start Vite Development Server
+npm run dev
+```
+*Frontend web app available at:* `http://localhost:5173/`
+
+---
+
+### Method 2: Docker Compose Deployment
 
 ```bash
-
-git clone https://github.com/harish666-stack/automated-iodine-level-classification.git
-
+# Build and launch both backend and frontend containers
+docker-compose up --build -d
 ```
+- **Web App**: `http://localhost:80`
+- **Django API**: `http://localhost:8000/api/`
 
+---
 
+## 🔑 Key Demo Accounts
 
-Install dependencies
+| Role | Username | Password | Access Rights |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin` | `admin123` | Full system analytics, user management, record deletion, global CSV export |
+| **Researcher** | `researcher` | `research123` | Analytics dashboard access, research statistics |
+| **User** | `user1` | `user123` | Standard sample upload & personal history view |
 
+---
 
+## 🛰️ REST API Endpoints
 
-```bash
+### Authentication
+- `POST /api/auth/register/` - Create new user account.
+- `POST /api/auth/login/` - Obtain JWT Access & Refresh tokens.
+- `POST /api/auth/refresh/` - Refresh expired access token.
+- `GET /api/auth/me/` - Retrieve authenticated user profile.
 
-pip install -r requirements.txt
+### Machine Learning & Predictions
+- `POST /api/predict/` - Upload sample image, execute ML pipeline, return prediction JSON.
+- `GET /api/history/` - List prediction records (User-scoped or All for Admins).
+- `GET /api/history/<id>/` - Get detailed prediction record by ID.
+- `DELETE /api/history/<id>/` - Delete prediction record (Admin only).
 
-```
+### Analytics & Reports
+- `GET /api/dashboard/` - Summary KPI metrics, class distributions, monthly trend.
+- `GET /api/admin/stats/` - Administrative metrics & user counts.
+- `GET /api/admin/export-csv/` - Download complete dataset as CSV.
+- `GET /api/model-info/` - ML algorithm metadata, feature descriptions & confusion matrix.
+- `GET /api/reports/<id>/pdf/` - Download generated PDF diagnostic report.
 
+---
 
+## 👨‍💻 Developer & Academic Credit
 
-Run the application
-
-
-
-```bash
-
-streamlit run app.py
-
-```
-
-
-
-\---
-
-
-
-\## 🖥️ How to Use
-
-
-
-1\. Launch the Streamlit application.
-
-2\. Upload a salt sample image.
-
-3\. The application preprocesses the image.
-
-4\. Features are extracted automatically.
-
-5\. The trained model predicts the iodine level.
-
-6\. The predicted class is displayed with the processed image.
-
-
-
-\---
-
-
-
-\## 📷 Screenshots
-
-
-
-Add screenshots here.
-
-
-
-```
-
-assets/home.png
-
-
-
-assets/result.png
-
-```
-
-
-
-\---
-
-
-
-\## 📌 Future Enhancements
-
-
-
-\- Deep Learning (CNN)
-
-\- Mobile Application
-
-\- Cloud Deployment
-
-\- Real-time Camera Prediction
-
-\- Larger Dataset
-
-\- Industrial Integration
-
-
-
-\---
-
-
-
-\## 📄 Dataset
-
-
-
-The image dataset is \*\*not included\*\* in this repository due to GitHub size limitations.
-
-
-
-\---
-
-
-
-\## 👨‍💻 Author
-
-
-
-\*\*Harish\*\*
-
-
-
-MCA Project
-
-
-
-Dr. M.G.R. Educational and Research Institute
-
-
-
-\---
-
-
-
-\## ⭐ If you found this project useful
-
-
-
-Please consider giving this repository a ⭐ on GitHub.
-
+- **Author**: Harish
+- **Project**: Master of Computer Applications (MCA) Capstone Project
+- **Institution**: Dr. M.G.R. Educational and Research Institute, Chennai, Tamil Nadu, India
+- **Repository**: [harish666-stack/automated-iodine-level-classification](https://github.com/harish666-stack/automated-iodine-level-classification)

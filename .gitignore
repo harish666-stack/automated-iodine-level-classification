@@ -1,8 +1,21 @@
-Dataset/
-Test Images/
-output/
-*.docx
+# React
+frontend/node_modules/
+frontend/dist/
+
+# Python
 __pycache__/
 *.pyc
-~
-*.tmp
+
+# Environment
+.env
+.env.*
+
+# Database
+db.sqlite3
+
+# VS Code
+.vscode/
+# Large folders
+Dataset/
+output/
+Test Images/
